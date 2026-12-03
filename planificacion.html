@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tandil a pie · Planificación</title>
+<link rel="stylesheet" href="sectores.css"><link rel="stylesheet" href="fch-skin.css"><link rel="stylesheet" href="planificacion.css">
+<script defer src="data.js"></script><script defer src="terrain.js"></script><script defer src="routing.js"></script><script defer src="basemap.js"></script><script defer src="destinations.js"></script><script defer src="barrio-data.js"></script><script defer src="plan-core.js"></script><script defer src="plan-data.js"></script><script defer src="planificacion.js"></script>
+</head>
+<body class="plan">
+<header class="mast fch-mast"><div class="app-wordmark"><small>MOVILIDAD PEATONAL</small><span>Tandil a pie</span></div><nav class="fch-nav" aria-label="Vistas"><a href="index.html">Explorar</a><a href="barrios.html">Mapa de brechas</a><span aria-current="page">Planificación</span></nav><div class="fch-lockup"><img src="fch-logo.png" width="2211" height="925" alt="Facultad de Ciencias Humanas, UNICEN"></div></header>
+<main>
+<section class="intro"><p class="kicker">SIMULADOR · ACCESO A 15 MINUTOS</p><h1>¿Dónde conviene sumar un servicio?</h1><p>Probá una ubicación o elegí una de las sugeridas. Compará cuántos puntos de calle pasarían a quedar a 15 minutos a pie o menos.</p></section>
+<section class="workspace">
+ <div class="map-panel" id="plan-visual">
+  <header class="map-head"><div><h2>Mapa de la simulación</h2><span>Tocá una calle para probar una ubicación.</span></div><label><input type="checkbox" id="argenmap" checked> Argenmap</label></header>
+  <div class="plan-scene">
+   <svg id="plan-map" role="img" aria-label="Mapa con calles, brechas peatonales, puntos que ganarían acceso y destinos" aria-describedby="plan-map-help">
+    <rect id="plan-base"/><g id="map-tiles"></g><path id="plan-streets"/><g id="plan-neighborhoods"></g><rect id="plan-frame"/>
+    <g id="plan-points"><path id="other"/><path id="gap"/><path id="gain"/></g><path id="existing"/><g id="plan-marker"></g>
+   </svg>
+   <div class="plan-zoom" aria-label="Navegación del mapa"><button id="zoom-in" aria-label="Acercar">+</button><button id="zoom-out" aria-label="Alejar">−</button><button id="zoom-fit" aria-label="Centrar recorte o barrio">↺</button></div>
+  </div>
+  <div class="map-footer"><div class="legend"><span><i class="legend-gap"></i>Sigue a más de 15 min</span><span><i class="legend-gain"></i>Gana acceso</span><span><i class="legend-existing"></i>Destino existente</span><span><i class="legend-new"></i>Propuesta</span></div><small id="map-source">Base local · OpenStreetMap</small></div>
+  <p id="plan-map-help" class="map-hint">Arrastrá para mover y usá la rueda o los botones para acercar. También podés elegir una sugerencia sin usar el mapa.</p>
+ </div>
+ <aside class="controls">
+  <label for="plan-service">Servicio a sumar</label><select id="plan-service"><option value="stop">Parada de colectivo</option><option value="health">Centro de salud</option></select>
+  <label for="plan-scope">¿Dónde querés reducir la brecha?</label><select id="plan-scope"><option value="">Todo el recorte</option></select>
+  <label for="plan-profile">Escenario de caminata</label><select id="plan-profile"><option value="standard">Referencia · 1,4 m/s, en plano</option><option value="slow" selected>0,9 m/s, con pendientes y sin escaleras</option></select>
+  <h2 class="options-title">Ubicaciones sugeridas</h2><p class="options-note">Ordenadas por cuántos puntos ganan acceso en el área elegida. La ubicación puede quedar fuera del barrio.</p>
+  <div id="plan-options" class="options"></div>
+  <p id="plan-feedback" role="status" class="feedback"></p>
+  <article class="readout" aria-live="polite"><div id="plan-result-name" class="kicker">TODO EL RECORTE</div><div id="stats-main">Calculando…</div><p id="plan-change"></p><p id="plan-counts"></p></article>
+  <a href="#plan-visual" id="plan-map-jump" hidden>Ver en el mapa</a><button id="plan-clear" class="plan-button" disabled>Quitar propuesta</button>
+ </aside>
+</section>
+<section class="pdt">
+ <div class="pdt-head"><div><h2>Impacto por barrio</h2><p id="plan-table-caption">Elegí una ubicación para comparar el antes y el después.</p></div></div>
+ <div class="table-wrap"><table><thead><tr><th>Barrio</th><th>Puntos evaluados</th><th>Brecha actual</th><th>Con propuesta</th><th>Ganan acceso</th></tr></thead><tbody id="plan-rows"></tbody></table></div>
+</section>
+<footer><details><summary>Cómo se hizo la simulación y qué no mide</summary><p>Se usan los mismos puntos de calles residenciales que en el <a href="barrios.html">mapa de brechas</a>. Se conservan los destinos existentes y se agrega uno hipotético. Azul: puntos de calle que pasaban de 15 min y quedan a 15 min o menos; no representan personas ni hogares. Los puntos sin dato suficiente en el escenario actual quedan fuera de la comparación antes/después; los barrios con menos de 10 puntos evaluados o menos de 75 % de puntos evaluables no tienen porcentaje comparable en esta vista.</p><p>Las sugerencias comparan un punto de calle por cuadrícula de 160 m. Son alternativas de una en una, no acumulativas. Para una parada no se verifica que pase una línea, su frecuencia, ni la seguridad del lugar; para salud no se evalúan terrenos, capacidad ni horarios. <a href="METODO_PLANIFICACION.md">Ver método y fuentes</a>.</p></details></footer>
+</main>
+</body>
+</html>
