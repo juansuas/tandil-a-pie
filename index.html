@@ -1,0 +1,177 @@
+<!doctype html>
+
+
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>Tandil a pie · Piloto</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="fch-skin.css"><script defer src="data.js"></script><script defer src="terrain.js"></script><script defer src="routing.js"></script><script defer src="destinations.js"></script><script defer src="poi.js"></script><script defer src="basemap.js"></script><script defer src="barrio-data.js"></script><script defer src="app.js"></script></head>
+
+
+<body>
+
+
+<header class="mast fch-mast"><div class="app-wordmark"><small>MOVILIDAD PEATONAL</small><span>Tandil a pie</span></div><nav class="fch-nav" aria-label="Vistas"><span aria-current="page">Explorar</span><a href="barrios.html">Mapa de brechas</a></nav><div class="fch-lockup"><img src="fch-logo.png" width="2211" height="925" alt="Facultad de Ciencias Humanas, UNICEN"></div></header>
+
+
+<main>
+
+
+ <aside>
+
+
+  <p class="eyebrow">01 / EXPLORAR LA CIUDAD</p>
+
+
+  <h1>¿Hasta dónde llegás a pie?</h1>
+
+
+  <p class="intro">Elegí un punto de partida. Compará qué calles y senderos alcanzás según tu ritmo y si evitás escaleras.</p>
+
+
+  <div class="neighborhood-control">
+   <label for="walk-barrio">¿En qué barrio vivís?</label>
+   <select id="walk-barrio"><option value="">Elegí un barrio (opcional)</option></select>
+   <p id="walk-barrio-note" aria-live="polite">Lo acercamos en el mapa para que puedas elegir el punto de partida.</p>
+  </div>
+  <div class="points" aria-label="Puntos de partida">
+
+
+   <button id="plaza" type="button">Plaza Independencia</button><button id="parque" type="button">Acceso al Parque</button>
+
+
+  </div>
+
+
+  <fieldset><legend>Tiempo de caminata</legend>
+
+
+   <div class="choices"><label><input type="radio" name="minutes" value="5"><span>5 min</span></label><label><input type="radio" name="minutes" value="10"><span>10 min</span></label><label><input type="radio" name="minutes" value="15" checked><span>15 min</span></label></div>
+
+
+  </fieldset>
+
+
+  <div class="setting"><label for="speed">Velocidad</label><output id="speedout" for="speed"></output></div>
+
+
+  <input id="speed" type="range" min=".6" max="1.8" step=".1" value="1.4">
+
+
+  <div class="points profiles"><button id="standard" type="button">Ritmo de referencia</button><button id="slow" type="button">Más lento, sin escaleras</button></div>
+
+
+  <label class="toggle"><input type="checkbox" id="stairs"> Evitar escaleras registradas</label>
+
+
+  <label class="toggle"><input type="checkbox" id="terrain"> Considerar pendientes</label>
+
+
+  <details class="slope-controls"><summary>Tramos empinados</summary>
+
+
+   <label class="toggle"><input type="checkbox" id="show-steep"> Marcar tramos empinados</label>
+
+
+   <label class="toggle"><input type="checkbox" id="avoid-steep"> Evitar tramos empinados</label>
+
+
+   <label class="slope-threshold" for="grade-limit">Pendiente máxima <select id="grade-limit"><option value="4">4 %</option><option value="6">6 %</option><option value="8" selected>8 %</option><option value="10">10 %</option><option value="12">12 %</option><option value="15">15 %</option><option value="20">20 %</option></select></label>
+
+
+   <p>El naranja marca los tramos que superan el umbral. El cálculo es aproximado y no certifica accesibilidad.</p>
+
+
+  </details>
+
+
+  <label class="toggle"><input type="checkbox" id="compare" checked> <span id="compare-label">Mostrar diferencia con la referencia</span></label>
+
+
+  <section class="summary" aria-label="Resultado"><div class="eyebrow">RED ALCANZABLE</div><div id="result" aria-live="polite">Cargando…</div><p id="result-note"></p></section>
+
+
+  <section class="poi-panel" aria-label="Destinos y cruces">
+
+
+   <div class="stop-summary" role="status"><div class="eyebrow">PARADA MÁS CERCANA A PIE</div><strong id="closest-stop">Calculando…</strong><div id="closest-stop-note"></div></div>
+
+
+   <fieldset id="poi-options"><legend>Capas de la IDE Tandil</legend>
+
+
+   <div class="poi-options"><label><input type="checkbox" id="layer-school" checked> <i class="key-school" aria-hidden="true">E</i> Escuelas <span class="poi-count" id="count-school">0</span></label>
+
+
+<label><input type="checkbox" id="layer-health" checked> <i class="key-health" aria-hidden="true">S</i> Centros de salud <span class="poi-count" id="count-health">0</span></label>
+
+
+<label><input type="checkbox" id="layer-pharmacy" checked> <i class="key-pharmacy" aria-hidden="true">F</i> Farmacias <span class="poi-count" id="count-pharmacy">0</span></label>
+
+
+<label><input type="checkbox" id="layer-green" checked> <i class="key-green" aria-hidden="true">●</i> Espacios verdes <span class="poi-count" id="count-green">0</span></label>
+
+
+<label><input type="checkbox" id="layer-stop" checked> <i class="key-stop" aria-hidden="true">P</i> Paradas de colectivo <span class="poi-count" id="count-stop">0</span></label>
+
+
+<label><input type="checkbox" id="layer-signal"> <i class="key-signal" aria-hidden="true">■</i> Semáforos <span class="poi-count" id="count-signal">0</span></label></div>
+
+
+   </fieldset>
+
+
+   <label class="toggle poi-budget"><input type="checkbox" id="poi-only" checked> Mostrar solo destinos alcanzables</label>
+
+
+   <p class="poi-explainer" id="poi-status">Los conteos de destinos son para el tiempo elegido. Espacios verdes y semáforos son capas de referencia: no se estiman accesos a parques ni demoras en cruces.</p>
+
+
+   <p class="poi-explainer" id="poi-detail" aria-live="polite">Tocá un punto o un espacio verde para ver su ficha.</p>
+
+
+  </section>
+
+
+  <details><summary>Cómo leer el mapa</summary><p>Los colores representan tramos de red, no una distancia en línea recta. Los kilómetros suman los tramos alcanzables, no la distancia de una sola caminata.</p><p>Sin pendientes, el modelo usa velocidad constante. Al activarlas, estima tiempos distintos en subida y bajada con Copernicus DEM GLO-30. No modela veredas, rampas ni tiempos de cruce. Evitar escaleras no certifica accesibilidad.</p><p>Elegí el origen con clic o toque. Usá la rueda sobre el mapa para hacer zoom, o los botones + y −. Con el mapa enfocado, movete con las flechas y presioná Enter para elegir el centro.</p><p>Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Las organizaciones a cargo del programa Copernicus por ley o por delegación no incurren en responsabilidad por el uso de Copernicus WorldDEM-30.</p></details>
+
+
+ </aside>
+
+
+ <section class="map-wrap" aria-label="Mapa del área piloto">
+
+
+  <svg id="map" tabindex="0" role="region" aria-label="Mapa peatonal interactivo de Tandil" preserveAspectRatio="xMidYMid meet">
+
+
+   <defs><pattern id="grid" width="250" height="250" patternUnits="userSpaceOnUse"><path d="M 250 0 H 0 V 250" fill="none" stroke="#e1dfd3" stroke-width="2"/></pattern><clipPath id="pilot-mask"><use href="#coverage"/></clipPath></defs>
+
+
+   <rect id="coverage" class="coverage"/><rect id="gridfill" fill="url(#grid)"/><g id="argenmap-layer" aria-hidden="true"></g>
+
+
+   <g id="green-layer" clip-path="url(#pilot-mask)"></g><path id="walk-barrio-shape" fill-rule="evenodd"/><path id="network" class="network"/>
+
+
+   <g id="reachable"><path id="refLayer" class="ref"/><path id="lateLayer" class="late"/><path id="midLayer" class="mid"/><path id="earlyLayer" class="early"/></g>
+
+
+   <path id="steep-layer" class="steep-layer"/><g id="labels"></g><g id="poi-layer"></g><g id="marker" style="pointer-events:none"><circle r="8" class="mark"/><circle r="2.8" fill="#fff"/></g>
+
+
+  </svg>
+
+
+  <div class="map-top"><div class="map-status"><span id="map-origin">Plaza Independencia</span><span id="map-barrio" hidden></span></div><span class="north" aria-label="Norte">↑ N</span></div>
+
+
+  <div class="map-actions" aria-label="Controles de mapa"><button id="zoomin" type="button" aria-label="Acercar">+</button><button id="zoomout" type="button" aria-label="Alejar">−</button><button id="fit" type="button" aria-label="Ver área piloto">⌂</button><label class="basemap-toggle" title="Mostrar el mapa base oficial del IGN"><input type="checkbox" id="argenmap" checked> Argenmap</label></div>
+
+
+  <div class="map-bottom"><div class="legend" aria-label="Leyenda de tiempos"><span><i class="early"></i>0–5 min</span><span><i class="mid"></i>5–10</span><span><i class="late"></i>10–15</span><span><i class="ref"></i><span id="legend-ref">Solo referencia</span></span><span id="steep-legend" hidden><i class="steep-key"></i> <span id="steep-legend-text">Tramo empinado</span></span></div><a class="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL</a><a class="osm" href="https://docs.overturemaps.org/attribution/#divisions">Límites: Overture Maps</a><a class="osm" href="https://mapa.tandil.gob.ar/geoservicios/" target="_blank" rel="noopener">IDE Tandil</a><a class="osm" id="basemap-status" href="https://www.ign.gob.ar/AreaServicios/Argenmap/introduccion" target="_blank" rel="noopener" aria-live="polite">Argenmap gris · IGN</a></div>
+
+
+ </section>
+
+
+</main>
+
+
+</body></html>

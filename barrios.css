@@ -1,0 +1,9 @@
+
+#barrio-base path{fill:url(#unknown);fill-opacity:.72;stroke:#52665f;stroke-width:.75;vector-effect:non-scaling-stroke;pointer-events:none}#coverage-frame{stroke:#45635b;stroke-width:1;stroke-dasharray:4 3;fill:none;vector-effect:non-scaling-stroke;pointer-events:none}
+.destination-reference{padding:.5rem .8rem;display:flex;flex-wrap:wrap;gap:.35rem .9rem;justify-content:space-between;border-top:1px solid var(--line);font-size:12px}
+#destination-key{display:flex;gap:.35rem .65rem;flex-wrap:wrap;align-items:center}#destination-key span{display:inline-flex;gap:.25rem;align-items:center}
+#destination-key i{width:10px;height:10px;display:inline-block;background:var(--poi);border-radius:50%;border:1px solid #fff;box-shadow:0 0 0 1px #53655b}
+#destination-detail{color:var(--muted);font-size:12px;flex-basis:100%}
+.pin-health{--poi:#9a1d68}.pin-school{--poi:#5336a2}.pin-pharmacy{--poi:#006994}.pin-stop{--poi:#111c35}.pin-green{--poi:#18753e}
+#destination-layer circle{fill:var(--poi);stroke:#fff;stroke-width:1;cursor:pointer}#destination-layer .site-green{fill:#4fb254;fill-opacity:.35;stroke:#0a592d;stroke-width:1;vector-effect:non-scaling-stroke;cursor:pointer}
+#destination-layer circle:hover{stroke:#172e29;stroke-width:1.4}

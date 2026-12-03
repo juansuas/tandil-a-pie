@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tandil a pie · Brechas de acceso a 15 minutos</title>
+<link rel="stylesheet" href="sectores.css">
+<script defer src="data.js"></script><script defer src="routing.js"></script><script defer src="basemap.js"></script><script defer src="destinations.js"></script><script defer src="barrio-data.js"></script><script defer src="barrios.js"></script><link rel="stylesheet" href="barrios.css"><link rel="stylesheet" href="fch-skin.css"></head>
+<body>
+<header class="mast fch-mast"><div class="app-wordmark"><small>ANÁLISIS TERRITORIAL</small><span>Tandil a pie</span></div><nav class="fch-nav" aria-label="Vistas"><a href="index.html">Explorar</a><span aria-current="page">Mapa de brechas</span></nav><div class="fch-lockup"><img src="fch-logo.png" width="2211" height="925" alt="Facultad de Ciencias Humanas, UNICEN"></div></header>
+<main>
+<section class="intro"><p class="kicker">TANDIL · 15 MINUTOS A PIE</p><h1>¿Dónde cuesta más llegar?</h1><p>Explorá desde qué sectores se llega a pie a servicios cotidianos. Los colores muestran brechas entre los puntos analizados sobre calles residenciales, no porcentajes de población.</p></section>
+<section class="workspace">
+ <div class="map-panel">
+  <header class="map-head"><div><h2 id="map-title">Brecha por barrio</h2><span id="map-subtitle">Calculando…</span></div><label><input type="checkbox" id="argenmap"> Argenmap</label></header>
+  <svg id="sector-map" role="group" aria-label="Mapa de brechas de acceso por barrio">
+   <defs><pattern id="unknown" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#eeeae4"/><path d="M0 12L12 0 M-6 6L6 -6 M6 18L18 6" stroke="#c2bbb1" stroke-width="2"/></pattern><clipPath id="study-clip"><rect id="study-box"/></clipPath></defs>
+   <g id="base"><rect id="base-fill"/><g id="map-tiles"></g><path id="street-lines"/></g>
+   <g id="barrio-base"></g><g id="radio-shapes" clip-path="url(#study-clip)"></g><rect id="coverage-frame"/><g id="destination-layer" clip-path="url(#study-clip)"></g><g id="map-labels" aria-hidden="true"></g>
+  </svg>
+  <div class="map-footer"><div class="legend" aria-label="Proporción de puntos evaluados sin acceso"><span><i class="c0"></i>0 %</span><span><i class="c1"></i>&gt;0–25 %</span><span><i class="c2"></i>&gt;25–50 %</span><span><i class="c3"></i>&gt;50–75 %</span><span><i class="c4"></i>&gt;75 %</span><span><i class="und"></i>Datos insuficientes</span></div><small id="map-source">Base local · OpenStreetMap</small></div>
+  <div class="destination-reference"><span id="destination-key"></span><small id="destination-detail" aria-live="polite">Seleccioná un destino para ver su nombre.</small></div>
+ </div>
+ <aside class="controls">
+  <div class="configuration"><label for="metric">Servicio o indicador</label><select id="metric"><option value="health">Centros de salud</option><option value="school">Escuelas</option><option value="pharmacy">Farmacias</option><option value="stop">Paradas de colectivo</option><option value="multi">Dos o más brechas simultáneas</option><option value="green">Espacios verdes · sin evaluar</option></select>
+   <label for="scenario">Escenario de caminata</label><select id="scenario"><option value="standard">Referencia · 1,4 m/s, en plano</option><option value="slow">0,9 m/s, con pendientes y sin escaleras</option></select>
+  </div>
+  <article class="readout" aria-live="polite"><div class="kicker" id="stats-name">RESULTADO DEL RECORTE</div><div id="stats-main">…</div><p id="stats-extra"></p></article>
+  <label for="radio-picker">Seleccionar un barrio</label><select id="radio-picker"><option value="">Ver todos los barrios</option></select>
+  <details><summary>Qué significa «sin acceso»</summary><p>El modelo no encuentra un destino de esa categoría a 15 min o menos por la red peatonal disponible. No se limita a los destinos dentro del mismo barrio.</p><p>Los casos inciertos por borde del recorte, conexión o datos faltantes no cuentan como brecha. Los barrios con menos de 10 puntos evaluados o con menos de 75 % de puntos evaluables quedan rayados. Si un barrio cruza el borde del recorte, solo se colorea la parte analizada.</p></details>
+  <p class="notegreen">Espacios verdes: falta verificar los accesos. No se contabilizan como brecha. En paradas se mide la caminata, no espera ni frecuencia.</p>
+ </aside>
+</section>
+<section class="pdt"><div class="pdt-head"><div><h2>Resultados por barrio</h2><p>Resultados para el servicio y el escenario seleccionados. Los barrios con cobertura parcial se indican en la tabla.</p></div><a href="BRECHAS_POR_BARRIO.csv" download>Descargar tabla CSV</a></div>
+<div class="table-wrap"><table><thead><tr><th>Barrio</th><th>Puntos</th><th>Evaluados</th><th>Con brecha</th><th>Sin dato</th><th>% con brecha</th></tr></thead><tbody id="pdt-rows"></tbody></table></div></section>
+<footer>Fuentes: <a href="https://mapa.tandil.gob.ar/geoservicios/">IDE Tandil</a> · Límites: <a href="https://docs.overturemaps.org/attribution/#divisions">Overture Maps Foundation / OpenStreetMap</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · ODbL</a> · Copernicus GLO-30 (ver créditos en <a href="index.html">Tandil a pie</a>). <a href="https://github.com/juansuas/tandil-a-pie/blob/main/CREDITOS.md">Método y límites</a>.</footer>
+</main>
+</body></html>
